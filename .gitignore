@@ -6,6 +6,7 @@
 girder-*.tar.gz
 node_modules/
 *.egg-info
+/nginx/certs/
 
 # Toolchain generated
 __pycache__
