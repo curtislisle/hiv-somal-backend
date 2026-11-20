@@ -16,9 +16,16 @@ database and assetstore. Database compatibility across this downgrade has not
 been established; use a separate database until it has been verified.
 
 Start the services with `docker compose up -d`. The frontend is available at
-`https://<host>/` and Girder at `https://<host>/girder/`. Ports 3000 and 8080
-are no longer published; both services remain reachable within the Compose
-network. Configure firewalls to allow HTTPS on port 443.
+`https://<host>/` and Girder is available through Nginx at
+`http://<host>:8080/`.
+Restrict inbound port 8080 to approved client IPs with the AWS security group.
+Girder traffic on port 8080 is plain HTTP, so credentials and session tokens are
+not encrypted in transit; prefer an HTTPS load balancer if clients cross an
+untrusted network. MongoDB remains bound to host loopback only, and the
+frontend and backend also communicate over the private Compose network.
+Configure the security group to allow HTTPS on port 443 and only the intended
+source IPs on port 8080.
+
 Girder and the frontend use separate browser sessions, so sign in separately to
 each interface. If the browser previously accessed Girder directly on this
 host, remove the old `girderToken` cookie with path `/`; it can otherwise be

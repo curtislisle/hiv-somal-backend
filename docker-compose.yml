@@ -2,7 +2,7 @@ services:
   mongodb:
     image: mongo:4.4
     ports:
-      - "27017"
+      - "127.0.0.1:27017:27017"
     volumes:
       - "/mnt/s3fs/mongo:/data"
 
@@ -33,6 +33,7 @@ services:
       - experiment-UI
     ports:
       - "443:443"
+      - "8080:80"
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
       - ${TLS_CERT_FILE:-./nginx/certs/fullchain.pem}:/etc/nginx/certs/fullchain.pem:ro
