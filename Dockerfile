@@ -46,8 +46,6 @@ RUN test "$(git rev-parse HEAD)" = "$(git rev-parse 'v3.2.18^{commit}')" \
  && cd dist && python3 -m pip install --no-cache-dir `ls *.whl` && cd .. \
  && rm -rf build dist
 
-COPY nginx/girder.cfg /etc/girder.cfg
-
 RUN girder build && \
     rm --recursive --force \
     /root/.npm \
