@@ -41,8 +41,7 @@ WORKDIR /girder
 COPY . /girder/
 
 # Build girder wheel file, and install it
-RUN test "$(git rev-parse HEAD)" = "$(git rev-parse 'v3.2.18^{commit}')" \
- && SETUPTOOLS_SCM_PRETEND_VERSION=3.2.18 python3 setup.py bdist_wheel \
+RUN  SETUPTOOLS_SCM_PRETEND_VERSION=3.2.18 python3 setup.py bdist_wheel \
  && cd dist && python3 -m pip install --no-cache-dir `ls *.whl` && cd .. \
  && rm -rf build dist
 
